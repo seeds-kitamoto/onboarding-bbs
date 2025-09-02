@@ -20,5 +20,27 @@ define('DB_PASSWORD', 'password');
 function connectDB()
 {
     mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT); // 問題があった場合に例外を出す
-    return null;
+    
+    try {
+        $connection = new mysqli(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME, DB_PORT);
+        $connection->set_charset('utf8mb4');
+        return $connection;
+    } catch (Exception $e) {
+        throw new Exception('データベース接続に失敗しました: ' . $e->getMessage());
+    }
+}
+
+/* ----------------------------------------------------------------------
+ * 投稿一覧を取得する
+ * ---------------------------------------------------------------------- */
+function getArticles($connection)
+{
+    try {
+        $stmt = $connection->prepare("SELECT id, name, content, created_at, updated_at FROM articles ORDER BY created_at DESC");
+        $stmt->execute();
+        $result = $stmt->get_result();
+        return $result->fetch_all(MYSQLI_ASSOC);
+    } catch (Exception $e) {
+        throw new Exception('投稿一覧の取得に失敗しました: ' . $e->getMessage());
+    }
 }

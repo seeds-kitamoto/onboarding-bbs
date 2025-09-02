@@ -63,3 +63,38 @@ if (!function_exists('dd')) {
         exit;
     }
 }
+
+if (!function_exists('h')) {
+    /**
+     * XSS対策用のエスケープ関数
+     * @param string $str エスケープする文字列
+     * @return string エスケープされた文字列
+     */
+    function h(string $str): string {
+        return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
+    }
+}
+
+if (!function_exists('generateToken')) {
+    /**
+     * セッショントークンを生成する
+     * @return string 生成されたトークン
+     */
+    function generateToken(): string {
+        if (!isset($_SESSION['csrf_token'])) {
+            $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+        }
+        return $_SESSION['csrf_token'];
+    }
+}
+
+if (!function_exists('validateToken')) {
+    /**
+     * セッショントークンを検証する
+     * @param string $token 検証するトークン
+     * @return bool 検証結果
+     */
+    function validateToken(string $token): bool {
+        return isset($_SESSION['csrf_token']) && hash_equals($_SESSION['csrf_token'], $token);
+    }
+}

@@ -18,12 +18,14 @@ $connection = connectDB();
 /* ----------------------------------------
  * データベースから投稿されている内容を取得する
  * ---------------------------------------- */
+try {
+    $articles = getArticles($connection);
+} catch (Exception $e) {
+    $error_message = $e->getMessage();
+    $articles = [];
+}
 
-// ダミーデータ
-$articles = [
-    ['id' => 1, 'name' => 'Dummy', 'content' => 'Dummyコンテンツ', 'created_at' => '2020-12-09 00:00:00', 'updated_at' => '2020-12-09 00:00:00'],
-    ['id' => 2, 'name' => 'ダミー', 'content' => 'ダミーContent', 'created_at' => '2020-12-09 12:00:00', 'updated_at' => '2020-12-09 12:00:00'],
-];
+
 
 ?>
 
@@ -52,21 +54,29 @@ $articles = [
         <h1>オンボーディング掲示板</h1>
     </header>
     <main>
+        <?php if (isset($_SESSION['errors'])): ?>
+            <div style="color: red; margin-bottom: 20px;">
+                <?php foreach ($_SESSION['errors'] as $error): ?>
+                    <div><?= h($error) ?></div>
+                <?php endforeach; ?>
+            </div>
+        <?php endif; ?>
+        
         <ul>
             <?php foreach ($articles as $article) { ?>
                 <li>
                     <div>
-                        <?= $article['id'] ?>:&nbsp;<?=$article['name'] ?>&nbsp;<?= $article['updated_at'] ?>
+                        <?= h($article['id']) ?>:&nbsp;<?= h($article['name']) ?>&nbsp;<?= h($article['updated_at']) ?>
                     </div>
-                    <div><?= $article['content'] ?></div>
-                    <div style="display: inline-flex; display: none">
+                    <div><?= nl2br(h($article['content'])) ?></div>
+                    <div style="display: inline-flex;">
                         <form action="editing.php" method="post">
-                            <input type="hidden" name="id" value="<?= $article['id'] ?>">
+                            <input type="hidden" name="id" value="<?= h($article['id']) ?>">
                             <button type="submit">編集</button>
                         </form>
                         &nbsp;
                         <form action="delete_confirm.php" method="post">
-                            <input type="hidden" name="id" value="<?= $article['id'] ?>">
+                            <input type="hidden" name="id" value="<?= h($article['id']) ?>">
                             <button type="submit">削除</button>
                         </form>
                     </div>
@@ -85,11 +95,11 @@ $articles = [
                     <tbody>
                     <tr>
                         <th><label for="name">名前</label></th>
-                        <td><input type="text" name="name" id="name" required></td>
+                        <td><input type="text" name="name" id="name" value="<?= h($_SESSION['name'] ?? '') ?>" required></td>
                     </tr>
                     <tr>
                         <th><label for="content">投稿内容</label></th>
-                        <td><textarea name="content" id="content" rows="4" required></textarea></td>
+                        <td><textarea name="content" id="content" rows="4" required><?= h($_SESSION['content'] ?? '') ?></textarea></td>
                     </tr>
                     </tbody>
                 </table>

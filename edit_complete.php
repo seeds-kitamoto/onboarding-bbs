@@ -8,9 +8,9 @@ require_once 'private/database.php';
 /* --------------------------------------------------
  * 送られてきた値を取得する
  * -------------------------------------------------- */
-$token = '';
-$name = '';
-$content = '';
+$token = $_POST['token'] ?? '';
+$name = $_POST['name'] ?? '';
+$content = $_POST['content'] ?? '';
 
 /* --------------------------------------------------
  * 送られてきたトークンのバリデーション
@@ -18,32 +18,42 @@ $content = '';
  * セッションに保存されているトークンと比較し、
  * 一致していなかった場合はトップ画面にリダイレクトする
  * -------------------------------------------------- */
-if(true) {
-    unset($_SESSION['token']);
+if(!validateToken($token)) {
     redirect('/index.php');
 }
 
 /* --------------------------------------------------
  * 値のバリデーションを行う
  * -------------------------------------------------- */
-if(true) {
+if(empty($name) || empty($content)) {
     redirect('/editing.php');
 }
 
 /* --------------------------------------------------
  * セッション内に保存したIDを取得する
  * -------------------------------------------------- */
-$id = '';
+$id = $_POST['id'] ?? '';
 
 /* --------------------------------------------------
  * データの更新処理
  * -------------------------------------------------- */
+try {
+    $connection = connectDB();
+    if (!$connection) {
+        redirect('/index.php');
+    }
+    
+    $stmt = $connection->prepare("UPDATE articles SET name = ?, content = ?, updated_at = NOW() WHERE id = ?");
+    $stmt->bind_param('ssi', $name, $content, $id);
+    $stmt->execute();
+} catch (Exception $e) {
+    redirect('/index.php');
+}
 
 /* --------------------------------------------------
  * セッション内のデータを削除する
  * -------------------------------------------------- */
-unset($_SESSION['token']);
-unset($_SESSION['id']);
+unset($_SESSION['csrf_token']);
 
 ?>
 
