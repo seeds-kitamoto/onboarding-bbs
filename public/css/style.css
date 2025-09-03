@@ -1,0 +1,315 @@
+/* ===================================
+   RESET & BASE
+   =================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: #f8f9fa;
+    min-height: 100vh;
+}
+
+/* ===================================
+   LAYOUT
+   =================================== */
+.l-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+
+.l-header__title {
+    text-align: center;
+    color: #333;
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+.l-footer {
+    text-align: center;
+    margin: 15px;
+    color: #6c757d;
+    font-size: 1rem;
+}
+
+/* ===================================
+   COMPONENTS
+   =================================== */
+
+/* Error Messages */
+.c-error-messages {
+    background: #f8d7da;
+    border: 1px solid #f5c6cb;
+    border-radius: 4px;
+    padding: 12px;
+    margin-bottom: 20px;
+    color: #721c24;
+}
+
+/* Section Titles */
+.c-section-title {
+    font-size: 1rem;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+/* Article List */
+.c-article-list {
+    list-style: none;
+    margin-bottom: 20px;
+    border-top: 1px solid #e9ecef;
+}
+
+.c-article-item {
+    background: #f8f9fa;
+    border-bottom: 1px solid #e9ecef;
+    padding: 10px;
+}
+
+.c-article-item__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+.c-article-item__content {
+    margin-bottom: 10px;
+    line-height: 1.6;
+    color: #333;
+}
+
+.c-article-item__actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* Buttons */
+.c-btn {
+    padding: 5px 12px;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    display: inline-block;
+    background: white;
+    color: #333;
+}
+
+.c-btn:hover {
+    background: #f8f9fa;
+}
+
+.c-btn--primary {
+    background: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+.c-btn--primary:hover {
+    background: #0056b3;
+    border-color: #0056b3;
+}
+
+.c-btn--danger {
+    background: #dc3545;
+    color: white;
+    border-color: #dc3545;
+}
+
+.c-btn--danger:hover {
+    background: #c82333;
+    border-color: #c82333;
+}
+
+.c-btn--secondary {
+    background: #6c757d;
+    color: white;
+    border-color: #6c757d;
+}
+
+.c-btn--secondary:hover {
+    background: #545b62;
+    border-color: #545b62;
+}
+
+/* Forms */
+.c-post-form {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 6px;
+    padding: 10px;
+}
+
+.c-form-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 15px;
+}
+
+.c-form-table th {
+    text-align: left;
+    padding: 12px;
+    background: #e9ecef;
+    font-weight: 600;
+    color: #333;
+    width: 120px;
+}
+
+.c-form-table td {
+    padding: 12px;
+}
+
+.c-form-input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: border-color 0.2s ease;
+}
+
+.c-form-input:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+textarea.c-form-input {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.c-form-submit {
+    background: #007bff;
+    color: white;
+    padding: 5px 10px;
+    border: 1px solid #007bff;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.c-form-submit:hover {
+    background: #0056b3;
+    border-color: #0056b3;
+}
+
+/* Form submit container for right alignment */
+.c-form-submit-container {
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Success Messages */
+.c-success-message {
+    background: #d4edda;
+    border: 1px solid #c3e6cb;
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.c-success-message__title {
+    font-size: 1.1rem;
+    color: #155724;
+    margin-bottom: 10px;
+}
+
+.c-success-message__text {
+    color: #155724;
+}
+
+/* Warning Messages */
+.c-warning-message {
+    background: #f8d7da;
+    border: 1px solid #f5c6cb;
+    border-radius: 4px;
+    padding: 10px;
+    margin-bottom: 20px;
+}
+
+.c-warning-message__text {
+    margin: 0;
+    color: #721c24;
+    font-weight: 500;
+}
+
+/* Info Messages */
+.c-info-message {
+    background: #d1ecf1;
+    border: 1px solid #bee5eb;
+    border-radius: 4px;
+    padding: 12px;
+    margin-bottom: 20px;
+}
+
+.c-info-message__text {
+    margin: 0;
+    color: #0c5460;
+    font-weight: 500;
+}
+
+/* ===================================
+   UTILITIES
+   =================================== */
+.u-text-center {
+    text-align: center;
+}
+
+.u-padding-20 {
+    padding: 20px;
+}
+
+.u-margin-bottom-30 {
+    margin-bottom: 30px;
+}
+
+.u-color-muted {
+    color: #6c757d;
+}
+
+.u-icon-large {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+/* ===================================
+   RESPONSIVE
+   =================================== */
+@media (max-width: 768px) {
+    .l-container {
+        padding: 15px;
+    }
+    
+    .l-header__title {
+        font-size: 1.5rem;
+    }
+    
+    .c-article-item__header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+    
+    .c-article-item__actions {
+        flex-wrap: wrap;
+    }
+} 
