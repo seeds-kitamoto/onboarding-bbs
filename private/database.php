@@ -36,7 +36,7 @@ function connectDB()
 function getArticles($connection)
 {
     try {
-        $stmt = $connection->prepare("SELECT id, name, content, created_at, updated_at FROM articles ORDER BY created_at DESC");
+        $stmt = $connection->prepare("SELECT id, name, content, created_at, updated_at FROM articles");
         $stmt->execute();
         $result = $stmt->get_result();
         return $result->fetch_all(MYSQLI_ASSOC);

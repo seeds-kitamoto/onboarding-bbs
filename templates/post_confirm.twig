@@ -1,0 +1,32 @@
+{% extends "layout.twig" %}
+
+{% block title %}投稿確認 - オンボーディング掲示板{% endblock %}
+
+{% block content %}
+    <h2 class="c-section-title">投稿確認</h2>
+    
+    <div class="c-info-message">
+        <p class="c-info-message__text">下記の内容で投稿しますがよろしいですか?</p>
+    </div>
+    
+    <div class="c-post-form">
+        <table class="c-form-table">
+            <tr>
+                <th>名前</th>
+                <td>{{ name }}</td>
+            </tr>
+            <tr>
+                <th>投稿内容</th>
+                <td>{{ content|nl2br }}</td>
+            </tr>
+        </table>
+        
+        <div style="display: flex; justify-content: space-between; margin-top: 20px;">
+            <a href="index.php" class="c-btn c-btn--secondary">戻る</a>
+            <form action="post_complete.php" method="post">
+                <input type="hidden" name="token" value="{{ token }}">
+                <button type="submit" class="c-form-submit">投稿</button>
+            </form>
+        </div>
+    </div>
+{% endblock %} 

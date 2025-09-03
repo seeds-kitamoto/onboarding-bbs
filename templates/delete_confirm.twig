@@ -1,0 +1,33 @@
+{% extends "layout.twig" %}
+
+{% block title %}削除確認 - オンボーディング掲示板{% endblock %}
+
+{% block content %}
+    <h2 class="c-section-title">削除確認</h2>
+    
+    <div class="c-warning-message">
+        <p class="c-warning-message__text">⚠️ 下記の内容を削除しますがよろしいですか?</p>
+    </div>
+    
+    <div class="c-post-form">
+        <table class="c-form-table">
+            <tr>
+                <th>名前</th>
+                <td>{{ name }}</td>
+            </tr>
+            <tr>
+                <th>投稿内容</th>
+                <td>{{ content|nl2br }}</td>
+            </tr>
+        </table>
+        
+        <div style="display: flex; justify-content: space-between; margin-top: 20px;">
+            <a href="index.php" class="c-btn c-btn--secondary">戻る</a>
+            <form action="delete_complete.php" method="post">
+                <input type="hidden" name="id" value="{{ id }}">
+                <input type="hidden" name="token" value="{{ token }}">
+                <button type="submit" class="c-btn c-btn--danger">削除</button>
+            </form>
+        </div>
+    </div>
+{% endblock %} 
